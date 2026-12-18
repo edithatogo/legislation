@@ -180,7 +180,7 @@ export function validateInput<T>(
   const result = schema.safeParse(data);
 
   if (!result.success) {
-    const errors: ValidationError[] = result.error.errors.map(err => ({
+    const errors: ValidationError[] = result.error.issues.map(err => ({
       field: err.path.join('.'),
       message: err.message,
       value: 'input' in err ? err.input : undefined,
@@ -241,7 +241,7 @@ interface ExportValidationSuccess {
 export function validateSearchParams(params: unknown): ValidationFailure | SearchValidationSuccess {
   const result = SearchParamsSchema.safeParse(params);
   if (!result.success) {
-    const errors: ValidationError[] = result.error.errors.map(err => ({
+    const errors: ValidationError[] = result.error.issues.map(err => ({
       field: err.path.join('.'),
       message: err.message,
     }));
@@ -256,7 +256,7 @@ export function validateSearchParams(params: unknown): ValidationFailure | Searc
 export function validateWorkId(workId: string): ValidationFailure | WorkIdValidationSuccess {
   const result = WorkIdSchema.safeParse(workId);
   if (!result.success) {
-    const errors: ValidationError[] = result.error.errors.map(err => ({
+    const errors: ValidationError[] = result.error.issues.map(err => ({
       field: 'workId',
       message: err.message,
     }));
@@ -271,7 +271,7 @@ export function validateWorkId(workId: string): ValidationFailure | WorkIdValida
 export function validateExportParams(params: unknown): ValidationFailure | ExportValidationSuccess {
   const result = ExportParamsSchema.safeParse(params);
   if (!result.success) {
-    const errors: ValidationError[] = result.error.errors.map(err => ({
+    const errors: ValidationError[] = result.error.issues.map(err => ({
       field: err.path.join('.'),
       message: err.message,
     }));

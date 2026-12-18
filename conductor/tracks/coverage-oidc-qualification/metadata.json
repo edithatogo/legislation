@@ -1,0 +1,161 @@
+{
+  "trackId": "coverage-oidc-qualification",
+  "status": "in_progress",
+  "priority": "P0",
+  "created": "2026-12-17",
+  "issue": 109,
+  "prs": [],
+  "baseRevision": "bb8995e378186c1a02dec48434af4afbc9eb83ef",
+  "centralIssue": "https://github.com/edithatogo/repository-standards/issues/3",
+  "centralPR": "https://github.com/edithatogo/repository-standards/pull/558",
+  "phase": "local-qualification-blocked",
+  "nodeVersion": "20.20.2",
+  "pnpmVersion": "10.29.3",
+  "providerQualification": "pending",
+  "receivingMainQualification": "pending",
+  "publishingAllowed": false,
+  "deploymentAllowed": false,
+  "externalSubmissionAllowed": false,
+  "localBoundaryTests": {
+    "status": "passed",
+    "tests": 22,
+    "skipped": 0,
+    "physicalLineRegressionObserved": true,
+    "emptyNetworkRootRegressionObserved": true,
+    "jobContextRegressionObserved": true
+  },
+  "prepublicationStatus": "blocked",
+  "independentSourceReview": {
+    "componentStatus": "passed",
+    "reviewedTree": "2999a38718528bd657b46e56fd61ee8c026d9711",
+    "receiptSha256": "bafca63cddafde308dd96637b2e1bbe67f79a6667a7706b8634b41e2a2f0aa76",
+    "combinedReviewLocation": "external frozen-candidate review"
+  },
+  "publicationBlockers": [
+    "Unmodified full native tests still have 8 CLI failures from the prescribed tsx local IPC launcher",
+    "Twelve applicable tsx gate launchers remain unqualified; no launcher or permission bypass has been used",
+    "Combined source review must bind the frozen candidate; its external receipt does not waive native publication gates"
+  ],
+  "requiredGates": [
+    "frozen-install",
+    "typecheck",
+    "test-run",
+    "build",
+    "format",
+    "lint",
+    "coverage-boundary",
+    "real-coverage-report",
+    "applicable-conductor-security-gates",
+    "independent-review",
+    "hosted-exact-head",
+    "processed-provider-report",
+    "provider-status",
+    "receiving-main"
+  ],
+  "updated": "2026-12-18",
+  "priorIndependentSourceReview": "passed-after-physical-line-repair",
+  "coverageOnlyBaselineValidation": {
+    "date": "2026-12-18",
+    "nodeVersion": "20.20.2",
+    "pnpmVersion": "10.29.3",
+    "lockfileSha256": "4024e83de5eb72d498d151bef4f7e525c7015577c8e71b8b9d1858fc3e7cc496",
+    "frozenInstall": "passed",
+    "passed": ["typecheck", "eslint", "biome-errors", "oxlint", "build", "provider-capability-manifest"],
+    "providerCapabilityTests": {
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    "testRun": {
+      "passed": 154,
+      "failed": 8,
+      "skipped": 10,
+      "failure": "tsx-ipc-eperm"
+    },
+    "testCoverage": {
+      "passed": 154,
+      "failed": 8,
+      "skipped": 10,
+      "failure": "tsx-ipc-eperm",
+      "reportEmitted": false
+    },
+    "providerAware": {
+      "passed": 8,
+      "failed": 8,
+      "skipped": 9,
+      "failure": "tsx-ipc-eperm"
+    },
+    "tsxLaunchersBlockedBeforeGateExecution": [
+      "coverage-ratchet",
+      "no-placeholder-legal-data",
+      "conductor-requirements",
+      "security-provenance",
+      "package-metadata",
+      "manifest-docs",
+      "website-docs",
+      "install-snippets",
+      "channel-readiness",
+      "assistant-integrations",
+      "ide-integrations",
+      "release-notes"
+    ],
+    "audit": {
+      "status": "failed",
+      "critical": 3,
+      "high": 28,
+      "moderate": 47,
+      "low": 7,
+      "dependencyFilesChanged": false
+    },
+    "fullFormatting": {
+      "status": "failed-with-documented-permitted-exception",
+      "unchangedBaselineFiles": 16
+    },
+    "localWorkerLimit": {
+      "environment": "VITEST_MAX_WORKERS=2",
+      "supportedByInstalledVitest": true,
+      "testScopeAndThresholdsUnchanged": true
+    }
+  },
+  "combinedQualification": {
+    "state": "local-integration-checked-native-blocked",
+    "initialTestedTree": "b4cccfbc86feb8c6e4e479b0b9c97c93d051fd61",
+    "reviewedImplementationFilesPreserved": 11,
+    "nodeBoundaryTests": {
+      "passed": 22,
+      "failed": 0
+    },
+    "fullNativeTests": {
+      "passed": 164,
+      "failed": 8,
+      "skipped": 10,
+      "allFailures": "tsx-ipc-eperm"
+    },
+    "requiredAudit": {
+      "evidence": "unchanged reviewed prerequisite manifest and lock; audit not duplicated",
+      "exitCode": 0,
+      "critical": 0,
+      "high": 0,
+      "moderate": 36,
+      "low": 3
+    },
+    "dependencyInstallation": {
+      "reusedVerifiedFrozenInstallation": true,
+      "manifestAndLockByteIdentical": true,
+      "newStandaloneInstallClaimed": false
+    },
+    "realCoverageReport": "pending; retained identical-source producer run failed at IPC boundary and emitted no report",
+    "combinedSourceReview": {
+      "required": true,
+      "receiptLocation": "external frozen-candidate review"
+    },
+    "hostedQualification": "pending",
+    "receivingMainQualification": "pending"
+  },
+  "dependencyPrerequisite": {
+    "trackId": "dependency-audit-prerequisite",
+    "reviewedTree": "c090517bc365e75c6ba5349722ed5faa43c3c3cc",
+    "lockfileSha256": "7925285861ff3e6389f0293666904829f139f3779248a687a511d46b527cff89",
+    "auditHighCriticalResolved": true
+  }
+}

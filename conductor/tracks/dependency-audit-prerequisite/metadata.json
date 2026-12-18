@@ -1,0 +1,136 @@
+{
+  "trackId": "dependency-audit-prerequisite",
+  "status": "in_progress",
+  "priority": "P0",
+  "created": "2026-12-18",
+  "issue": 109,
+  "centralIssue": "https://github.com/edithatogo/repository-standards/issues/3",
+  "baseRevision": "bb8995e378186c1a02dec48434af4afbc9eb83ef",
+  "phase": "native-qualification-blocked",
+  "prs": [],
+  "publishingAllowed": false,
+  "deploymentAllowed": false,
+  "externalSubmissionAllowed": false,
+  "auditBefore": {
+    "critical": 3,
+    "high": 28,
+    "moderate": 47,
+    "low": 7
+  },
+  "auditAfter": {
+    "exitCode": 0,
+    "critical": 0,
+    "high": 0,
+    "moderate": 36,
+    "low": 3,
+    "suppressed": false
+  },
+  "nativeValidation": {
+    "passed": ["typecheck", "build", "eslint", "biome-errors", "oxlint", "provider-capability-manifest"],
+    "providerCapabilityTests": 16,
+    "fullTests": {
+      "passed": 164,
+      "failed": 8,
+      "skipped": 10,
+      "allFailures": "tsx-ipc-eperm"
+    },
+    "fullCoverage": {
+      "passed": 164,
+      "failed": 8,
+      "skipped": 10,
+      "allFailures": "tsx-ipc-eperm",
+      "reportEmitted": false
+    },
+    "providerAware": {
+      "passed": 8,
+      "failed": 8,
+      "skipped": 9,
+      "allFailures": "tsx-ipc-eperm"
+    },
+    "tsxGateLaunchersBlocked": 12,
+    "fullFormat": {
+      "exitCode": 1,
+      "unchangedBaselineFiles": 16,
+      "scopedExceptionExplicitlyPermitted": true
+    }
+  },
+  "independentReview": {
+    "componentStatus": "passed-source-and-lock-review",
+    "reviewedTree": "c090517bc365e75c6ba5349722ed5faa43c3c3cc",
+    "receiptSha256": "5282a210374cd0f2a392b1bafe377913e062d5bbb734eb1216d1ef06750d68ae",
+    "combinedReviewLocation": "external frozen-candidate review"
+  },
+  "hostedQualification": "pending",
+  "receivingMainQualification": "pending",
+  "resolvedDirectVersions": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7",
+    "vite": "7.3.8"
+  },
+  "lockfileSha256": "7925285861ff3e6389f0293666904829f139f3779248a687a511d46b527cff89",
+  "frozenInstall": "passed",
+  "compatibilityTests": {
+    "red": {
+      "failed": 6,
+      "passed": 4
+    },
+    "green": {
+      "failed": 0,
+      "passed": 10
+    }
+  },
+  "additionalChangesetProbe": {
+    "candidateExitCode": 1,
+    "candidateFailure": "unchanged changeset references package outside current workspace",
+    "baselineExitCode": 1,
+    "baselineFailure": "empty YAML frontmatter parse error",
+    "PRHarnessCommand": false,
+    "releaseReadinessEstablished": false
+  },
+  "publicationBlockers": [
+    "Prescribed tsx local IPC launcher prevents full native test and relevant gate qualification",
+    "Combined source review must bind the frozen candidate; publication remains subject to all applicable gates"
+  ],
+  "combinedQualification": {
+    "state": "local-integration-checked-native-blocked",
+    "initialTestedTree": "b4cccfbc86feb8c6e4e479b0b9c97c93d051fd61",
+    "reviewedImplementationFilesPreserved": 11,
+    "nodeBoundaryTests": {
+      "passed": 22,
+      "failed": 0
+    },
+    "fullNativeTests": {
+      "passed": 164,
+      "failed": 8,
+      "skipped": 10,
+      "allFailures": "tsx-ipc-eperm"
+    },
+    "requiredAudit": {
+      "evidence": "unchanged reviewed prerequisite manifest and lock; audit not duplicated",
+      "exitCode": 0,
+      "critical": 0,
+      "high": 0,
+      "moderate": 36,
+      "low": 3
+    },
+    "dependencyInstallation": {
+      "reusedVerifiedFrozenInstallation": true,
+      "manifestAndLockByteIdentical": true,
+      "newStandaloneInstallClaimed": false
+    },
+    "realCoverageReport": "pending; retained identical-source producer run failed at IPC boundary and emitted no report",
+    "combinedSourceReview": {
+      "required": true,
+      "receiptLocation": "external frozen-candidate review"
+    },
+    "hostedQualification": "pending",
+    "receivingMainQualification": "pending"
+  },
+  "retainedInstallWarning": {
+    "kind": "override-generated Zod peer version warning",
+    "rootVersion": "4.6.7",
+    "rewrittenPeerVersion": "4.6.6",
+    "supplierRangesPermitRootVersion": true,
+    "suppressed": false
+  }
+}

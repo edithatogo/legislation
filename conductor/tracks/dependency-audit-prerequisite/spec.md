@@ -1,0 +1,39 @@
+# Dependency audit prerequisite
+
+## Purpose
+
+The required root dependency audit failed during the coverage qualification for
+[issue #109](https://github.com/edithatogo/legislation/issues/109) and
+[repository-standards #3](https://github.com/edithatogo/repository-standards/issues/3).
+Repair the affected root dependency graph in a separate reviewable increment.
+The inspected three open proposals do not own root `package.json` or
+`pnpm-lock.yaml`; this work does not replace the docs-site or Rust updates.
+
+## Scope
+
+Use published fixed versions for the 12 packages identified by the actual
+high/critical audit. Keep supported major versions where a fix exists. Update
+exact security overrides that pin vulnerable versions, preserving unrelated
+dependency declarations and tooling commands. The direct Zod dependency needs
+version 4 for the reported fix; explicitly preserve ordinary input validation,
+configuration defaults and error handling through focused compatibility tests.
+
+Retain Node 20.20.2 and pnpm 10.29.3 for qualification, all native tests and
+coverage thresholds, provider claims, stable CLI aliases and publication
+controls. Do not reproduce exploits, fabricate legal records, suppress audit
+findings, skip failed gates or change the prescribed `tsx` launcher.
+
+## Evidence and acceptance
+
+Observe the new Zod compatibility checks fail on the upgraded dependency before
+repairing the affected application calls. Regenerate the lock through pnpm,
+verify a frozen install, then run the required audit and native checks. Record
+local IPC restrictions separately from dependency or application failures.
+Require independent source review. Hosted and receiving-main acceptance remain
+pending until observed; this preparation does not authorize publication,
+deployment or registry submission.
+
+Primary references include the [Vite advisory](https://github.com/advisories/GHSA-p4f5-76q4-ffq7),
+[SDK advisory](https://github.com/advisories/GHSA-22jm-h49p-29qw),
+[Zod advisory](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5) and
+[official Zod migration guide](https://zod.dev/v4/changelog).
