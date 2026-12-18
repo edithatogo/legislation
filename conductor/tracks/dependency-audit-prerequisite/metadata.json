@@ -6,8 +6,8 @@
   "issue": 109,
   "centralIssue": "https://github.com/edithatogo/repository-standards/issues/3",
   "baseRevision": "bb8995e378186c1a02dec48434af4afbc9eb83ef",
-  "phase": "native-qualification-blocked",
-  "prs": [],
+  "phase": "hosted-fast-uri-repair-awaiting-qualification",
+  "prs": [151],
   "publishingAllowed": false,
   "deploymentAllowed": false,
   "externalSubmissionAllowed": false,
@@ -17,57 +17,22 @@
     "moderate": 47,
     "low": 7
   },
-  "auditAfter": {
-    "exitCode": 0,
-    "critical": 0,
-    "high": 0,
-    "moderate": 36,
-    "low": 3,
-    "suppressed": false
-  },
-  "nativeValidation": {
-    "passed": ["typecheck", "build", "eslint", "biome-errors", "oxlint", "provider-capability-manifest"],
-    "providerCapabilityTests": 16,
-    "fullTests": {
-      "passed": 164,
-      "failed": 8,
-      "skipped": 10,
-      "allFailures": "tsx-ipc-eperm"
-    },
-    "fullCoverage": {
-      "passed": 164,
-      "failed": 8,
-      "skipped": 10,
-      "allFailures": "tsx-ipc-eperm",
-      "reportEmitted": false
-    },
-    "providerAware": {
-      "passed": 8,
-      "failed": 8,
-      "skipped": 9,
-      "allFailures": "tsx-ipc-eperm"
-    },
-    "tsxGateLaunchersBlocked": 12,
-    "fullFormat": {
-      "exitCode": 1,
-      "unchangedBaselineFiles": 16,
-      "scopedExceptionExplicitlyPermitted": true
-    }
-  },
   "independentReview": {
     "componentStatus": "passed-source-and-lock-review",
     "reviewedTree": "c090517bc365e75c6ba5349722ed5faa43c3c3cc",
     "receiptSha256": "5282a210374cd0f2a392b1bafe377913e062d5bbb734eb1216d1ef06750d68ae",
-    "combinedReviewLocation": "external frozen-candidate review"
+    "combinedReviewLocation": "external frozen-candidate review",
+    "combinedReviewedTree": "05fad817446ea9a53ea714f88b7b57c37eac86ce",
+    "combinedReceiptSha256": "aed7ea39d5ae8b085131c6fc3ef4340e6409e0145221730497b389e517fb7cf5"
   },
-  "hostedQualification": "pending",
+  "hostedQualification": "all native gates passed at e9388ff; Dependency Review failed there; repair revision pending",
   "receivingMainQualification": "pending",
   "resolvedDirectVersions": {
     "@modelcontextprotocol/sdk": "1.32.3",
     "zod": "4.6.7",
     "vite": "7.3.8"
   },
-  "lockfileSha256": "7925285861ff3e6389f0293666904829f139f3779248a687a511d46b527cff89",
+  "lockfileSha256": "79d818a467979f928b181559b9c74b1de612285a2a1134c429296f0493a9a7d2",
   "frozenInstall": "passed",
   "compatibilityTests": {
     "red": {
@@ -87,11 +52,15 @@
     "PRHarnessCommand": false,
     "releaseReadinessEstablished": false
   },
-  "publicationBlockers": [
-    "Prescribed tsx local IPC launcher prevents full native test and relevant gate qualification",
-    "Combined source review must bind the frozen candidate; publication remains subject to all applicable gates"
-  ],
-  "combinedQualification": {
+  "retainedInstallWarning": {
+    "kind": "override-generated Zod peer version warning",
+    "rootVersion": "4.6.7",
+    "rewrittenPeerVersion": "4.6.6",
+    "supplierRangesPermitRootVersion": true,
+    "suppressed": false
+  },
+  "updated": "2026-12-18",
+  "prepublicationCombinedQualification": {
     "state": "local-integration-checked-native-blocked",
     "initialTestedTree": "b4cccfbc86feb8c6e4e479b0b9c97c93d051fd61",
     "reviewedImplementationFilesPreserved": 11,
@@ -124,13 +93,168 @@
       "receiptLocation": "external frozen-candidate review"
     },
     "hostedQualification": "pending",
-    "receivingMainQualification": "pending"
+    "receivingMainQualification": "pending",
+    "historicalOnly": true
   },
-  "retainedInstallWarning": {
-    "kind": "override-generated Zod peer version warning",
-    "rootVersion": "4.6.7",
-    "rewrittenPeerVersion": "4.6.6",
-    "supplierRangesPermitRootVersion": true,
+  "prepublicationBlockers": [
+    "Prescribed tsx local IPC launcher prevents full native test and relevant gate qualification",
+    "Combined source review must bind the frozen candidate; publication remains subject to all applicable gates"
+  ],
+  "qualificationBlockers": [
+    "Dependency Review at the published head rejected fast-uri 3.1.7 at its unchanged moderate threshold",
+    "The minimum compatible 3.1.9 repair requires exact source review and a fresh successful hosted run",
+    "Receiving-main coverage and provider qualification remain pending"
+  ],
+  "sourceDraftPublication": {
+    "pullRequest": 151,
+    "url": "https://github.com/edithatogo/legislation/pull/151",
+    "branch": "fix/codecov-qualification-20261218",
+    "ownerAuthorizedOn": "2026-12-18",
+    "scope": "draft source publication for unchanged hosted qualification despite demonstrated local IPC restrictions",
+    "publishedHead": "e9388ff56e1b8b1446e67d9f3191d88b311e32ae",
+    "publishedTree": "05fad817446ea9a53ea714f88b7b57c37eac86ce",
+    "gateWaiver": false,
+    "ordinaryMerge": "conditional on all required checks and existing task authorization",
+    "releaseDeploymentOrPermissionChange": false
+  },
+  "hostedQualificationAtPublishedHead": {
+    "head": "e9388ff56e1b8b1446e67d9f3191d88b311e32ae",
+    "tree": "05fad817446ea9a53ea714f88b7b57c37eac86ce",
+    "nativeMergeSha": "fcddfdb16e3deb1ad169d7f7c5d7afd8f08647d0",
+    "nativeRun": "https://github.com/edithatogo/legislation/actions/runs/50249667504",
+    "strictHarnessRun": "https://github.com/edithatogo/legislation/actions/runs/50249667423",
+    "coverageRun": "https://github.com/edithatogo/legislation/actions/runs/50249667417",
+    "nativeMatrix": ["18", "20", "22"],
+    "nativeTestsEach": {
+      "passed": 172,
+      "failed": 0,
+      "skipped": 10
+    },
+    "exposedRequiredContexts": "all 16 successful",
+    "strictHarness": "passed including coverage ratchet, audit and prescribed security/provider/release gates",
+    "producer": {
+      "schema_version": 1,
+      "source_sha": "e9388ff56e1b8b1446e67d9f3191d88b311e32ae",
+      "report_sha256": "224ce87baa490a329c50c5011a1c44c241864b66e8ee05a4034e872485eb9fee",
+      "report_bytes": 20664,
+      "workflow_run_id": 50249667417,
+      "workflow_run_attempt": 1,
+      "source_files": 19,
+      "executable_lines": 983,
+      "covered_lines": 587
+    },
+    "provider": {
+      "state": "complete",
+      "uploadState": "MERGED",
+      "sourceFiles": 19,
+      "lines": 1081,
+      "hits": 541,
+      "partials": 110,
+      "coverage": 50.04,
+      "flag": "unittests",
+      "check": "codecov/patch",
+      "checkConclusion": "success",
+      "url": "https://app.codecov.io/github/edithatogo/legislation/commit/e9388ff56e1b8b1446e67d9f3191d88b311e32ae"
+    },
+    "providerLineCountBasis": "1081 is the observed union of 983 DA and branch line numbers; provider counters are retained separately from producer DA counts",
+    "dependencyReview": {
+      "conclusion": "failure",
+      "run": "https://github.com/edithatogo/legislation/actions/runs/50249667600",
+      "job": 154981706725,
+      "threshold": "moderate",
+      "package": "fast-uri@3.1.7",
+      "advisories": ["GHSA-hrr3-gc8f-f4qj", "GHSA-wjr9-j795-jxcr", "GHSA-w74x-v6f9-j3xg"]
+    },
+    "checkCounts": {
+      "success": 33,
+      "failure": 1,
+      "skipped": 1,
+      "pending": 0,
+      "failure_names": ["dependency-review"],
+      "skipped_names": ["load-test"]
+    },
+    "formalReviewsObserved": 0,
+    "receivingMain": "pending"
+  },
+  "fastUriFollowup": {
+    "from": "3.1.7",
+    "to": "3.1.9",
+    "changedOverrides": ["fast-uri", "fast-uri@>=3.0.0 <3.1.5"],
+    "actualLockDelta": "fast-uri version/integrity and two AJV dependency edges only; all other package records unchanged",
+    "parentRanges": {
+      "ajv@8.18.0": "^3.0.1",
+      "ajv@8.20.0": "^3.0.1"
+    },
+    "lockfileSha256": "79d818a467979f928b181559b9c74b1de612285a2a1134c429296f0493a9a7d2",
+    "localPassed": ["resolving-install", "frozen-install", "audit-high", "typecheck", "build", "native-format-check"],
+    "auditAfter": {
+      "info": 0,
+      "low": 1,
+      "moderate": 33,
+      "high": 0,
+      "critical": 0
+    },
+    "fastUriAdvisoriesRemaining": 0,
+    "fullLocalTests": {
+      "passed": 164,
+      "failed": 8,
+      "skipped": 10,
+      "allFailures": "tsx-ipc-eperm"
+    },
+    "CIEnvironment": "true only for the supported pnpm installation prompt; unset during tests and other checks",
+    "runtimeReuse": "shared generated node_modules graph advanced after historical runs; earlier source snapshots and receipts remain unchanged",
+    "firstInstallAttempt": "aborted before lock change because replacing modules required a TTY; supported CI=true retry passed",
+    "retainedZodPeerWarning": true,
+    "hostedQualification": "pending for repair revision",
+    "independentReview": "pending exact repair tree",
+    "gateThresholdChanged": false
+  },
+  "auditAfterInitialPrerequisite": {
+    "exitCode": 0,
+    "critical": 0,
+    "high": 0,
+    "moderate": 36,
+    "low": 3,
     "suppressed": false
-  }
+  },
+  "auditAfter": {
+    "exitCode": 0,
+    "info": 0,
+    "low": 1,
+    "moderate": 33,
+    "high": 0,
+    "critical": 0,
+    "suppressed": false
+  },
+  "nativeValidationAtInitialPrerequisite": {
+    "passed": ["typecheck", "build", "eslint", "biome-errors", "oxlint", "provider-capability-manifest"],
+    "providerCapabilityTests": 16,
+    "fullTests": {
+      "passed": 164,
+      "failed": 8,
+      "skipped": 10,
+      "allFailures": "tsx-ipc-eperm"
+    },
+    "fullCoverage": {
+      "passed": 164,
+      "failed": 8,
+      "skipped": 10,
+      "allFailures": "tsx-ipc-eperm",
+      "reportEmitted": false
+    },
+    "providerAware": {
+      "passed": 8,
+      "failed": 8,
+      "skipped": 9,
+      "allFailures": "tsx-ipc-eperm"
+    },
+    "tsxGateLaunchersBlocked": 12,
+    "fullFormat": {
+      "exitCode": 1,
+      "unchangedBaselineFiles": 16,
+      "scopedExceptionExplicitlyPermitted": true
+    },
+    "historicalOnly": true
+  },
+  "initialPrerequisiteLockfileSha256": "7925285861ff3e6389f0293666904829f139f3779248a687a511d46b527cff89"
 }

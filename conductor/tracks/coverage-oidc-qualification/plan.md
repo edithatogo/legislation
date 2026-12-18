@@ -97,10 +97,9 @@ open proposals do not own root `package.json` or `pnpm-lock.yaml`.
 
 No real coverage report can be qualified from the failed producer run.
 Hosted generation, provider processing, provider status and receiving-main
-acceptance remain pending. The coverage component passed independent source review; final combined review
-is recorded separately against the frozen candidate. Conductor requires
-applicable gates to pass before push or PR,
-so COV.03 remains incomplete and this candidate remains local.
+acceptance were pending at this local checkpoint. The coverage component
+passed independent source review; the subsequent combined review and owner
+draft-publication exception are recorded in the hosted continuation below.
 
 ### Earlier environment failures retained
 
@@ -147,7 +146,7 @@ Revert only this workflow/report-boundary and Conductor increment. Preserve
 application source, frozen dependencies, tests, thresholds, other workflows and
 release/mirror controls. Do not change account credentials or entitlement.
 
-## Combined candidate qualification
+## Combined candidate before publication
 
 The two separately reviewed increments were combined from unchanged main
 `bb8995e378186c1a02dec48434af4afbc9eb83ef`. All eleven implementation,
@@ -157,7 +156,7 @@ retained after verifying their common formatted content was identical. These
 Conductor records reconcile the historical and current evidence.
 
 The existing verified frozen dependency installation was reused through an
-ignored local `node_modules` link after checking identical manifest and lock
+untracked local `node_modules` link excluded from the index, tree and payload after checking identical manifest and lock
 bytes. No new independent installation is claimed. On the combined tree,
 all 22 coverage-boundary tests pass. The unmodified full native test command
 reports 164 passed, 10 skipped and the same 8 `tsx` IPC failures. All eight
@@ -169,5 +168,48 @@ critical/high findings, 36 moderate and 3 low. The earlier component typecheck,
 build, lint and provider-manifest successes bind byte-identical source and
 dependencies. Full coverage and the twelve IPC-blocked gates remain incomplete;
 no real report, hosted pass, provider processing or receiving-main acceptance
-is claimed. Final combined review must bind the frozen payload in an external
-receipt. The native publication rule remains in force.
+was established by that local run. Final combined review subsequently passed
+at tree `05fad817446ea9a53ea714f88b7b57c37eac86ce`; the owner exception and
+actual hosted evidence below preserve the failed local outcomes.
+
+## Hosted continuation on 18 December
+
+The owner explicitly authorized source publication as [draft PR #151](https://github.com/edithatogo/legislation/pull/151)
+for the unchanged hosted checks. Reviewed tree
+`05fad817446ea9a53ea714f88b7b57c37eac86ce` was published as
+`e9388ff56e1b8b1446e67d9f3191d88b311e32ae`, based on unchanged main
+`bb8995e378186c1a02dec48434af4afbc9eb83ef`. Independent combined review
+passed; its receipt SHA-256 is
+`aed7ea39d5ae8b085131c6fc3ef4340e6409e0145221730497b389e517fb7cf5`.
+The exception permits hosted draft qualification and does not waive gates.
+Ordinary merge remains conditional on all required checks and existing task
+authorization; release, deployment, new spending and permission changes remain
+outside this action.
+
+[CI](https://github.com/edithatogo/legislation/actions/runs/50249667504) passed
+all three Node 18/20/22 test jobs: each ran 172 passing tests and 10 configured
+skips, with no failures. Native checkout was merge revision
+`fcddfdb16e3deb1ad169d7f7c5d7afd8f08647d0`. The
+[strict harness](https://github.com/edithatogo/legislation/actions/runs/50249667423)
+also passed the real coverage command, existing ratchet, high-severity audit
+and all prescribed provider, security and release gates. All 16 exposed
+required contexts passed. The unrelated load-test condition remained skipped
+and is not counted as a pass.
+
+The [Coverage Report and OIDC upload](https://github.com/edithatogo/legislation/actions/runs/50249667417)
+passed. The producer checked out the exact PR head, passed all 22 boundary
+tests and 172 native tests, and emitted 19 measured source files with 983 DA
+lines and 587 covered lines. Report SHA-256:
+`224ce87baa490a329c50c5011a1c44c241864b66e8ee05a4034e872485eb9fee`.
+Artifact `17206126354` independently matches the logged ZIP digest and contains
+only `coverage.lcov` and its same-run receipt. Codecov reports the exact head
+complete, the sole `unittests` upload MERGED, and `codecov/patch` successful.
+Its processed totals are 19 files, 1081 lines, 541 hits and 110 partials
+(50.04%). The 1081 lines match the union of DA and branch line numbers; these
+provider counters are not substituted for the producer's DA counts.
+
+[Dependency Review](https://github.com/edithatogo/legislation/actions/runs/50249667600)
+was the sole failed check: its unchanged moderate threshold rejected three
+advisories on fast-uri 3.1.7. The linked dependency track prepares the minimum
+compatible 3.1.9 correction. This follow-up still needs exact source review and
+fresh hosted qualification. Receiving-main acceptance remains pending.

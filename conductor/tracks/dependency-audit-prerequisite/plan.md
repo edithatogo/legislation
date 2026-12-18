@@ -99,7 +99,7 @@ Conductor workflow permit a scoped check when this exact exception is recorded:
 - `conductor/tracks/global_foi_legislation_gazette_coverage_20260721/metadata.json`
 - `conductor/tracks/legislation-jurisdiction-mainstreaming/requirements.md`
 
-## Remaining acceptance
+## Acceptance before draft publication
 
 Independent source and generated-lock review passed at component tree
 `c090517bc365e75c6ba5349722ed5faa43c3c3cc`, with no substantive finding.
@@ -108,12 +108,55 @@ The combined candidate preserves all eleven non-Conductor postimages and
 retains both track sections. Its 22 boundary tests pass, while its unmodified
 full native run has 164 passes, 10 skips and the same 8 IPC failures.
 
-The IPC-blocked gates, hosted checks and receiving-main checks remain
-incomplete. Final combined review is recorded externally against the frozen
-payload. A local audit or source-review pass does not waive those requirements
-or authorize a push, PR, merge, package release or external submission.
+At that local checkpoint, IPC-blocked gates, hosted checks and receiving-main
+checks remained incomplete. Final combined review subsequently passed against
+the frozen payload. The owner then explicitly authorized the draft source
+publication described below; local failures were retained and no gate was
+waived.
 
 The install's Zod peer warning is retained: the scoped override rewrites an
 applicable peer to exact 4.6.6 while the root resolves 4.6.7. Published SDK and
 zod-to-json-schema ranges permit 4.6.7. No warning was suppressed and no
 installation was described as warning-free.
+
+## Hosted failure and bounded fast-uri follow-up
+
+The owner-authorized [draft PR #151](https://github.com/edithatogo/legislation/pull/151)
+published reviewed tree `05fad817446ea9a53ea714f88b7b57c37eac86ce` as
+`e9388ff56e1b8b1446e67d9f3191d88b311e32ae`. Its native Node 18/20/22 jobs each
+passed 172 tests with 10 configured skips. The strict harness passed its
+coverage ratchet, audit and all provider/security/release gates. Real OIDC
+coverage and Codecov processing/status also passed at that exact head, as
+recorded by the coverage track. These hosted results do not erase local IPC
+failures or qualify receiving main.
+
+[Dependency Review run 50249667600](https://github.com/edithatogo/legislation/actions/runs/50249667600)
+failed job `154981706725` on three moderate advisories affecting newly selected
+fast-uri 3.1.7. Its `fail-on-severity: moderate` threshold is stricter than the
+separate high-severity audit. No threshold is changed.
+
+[GHSA-hrr3-gc8f-f4qj](https://github.com/advisories/GHSA-hrr3-gc8f-f4qj)
+is fixed in 3.1.8;
+[GHSA-wjr9-j795-jxcr](https://github.com/advisories/GHSA-wjr9-j795-jxcr) and
+[GHSA-w74x-v6f9-j3xg](https://github.com/advisories/GHSA-w74x-v6f9-j3xg)
+require 3.1.9. The [supplier's 3.1.9 release](https://github.com/fastify/fast-uri/releases/tag/v3.1.9)
+is therefore the minimum common fixed version. Both installed AJV parents,
+8.18.0 and 8.20.0, declare `fast-uri: ^3.0.1`, which permits this patch update.
+
+Only the two existing fast-uri override targets change to 3.1.9. Regenerated
+lock changes are limited to that package's version/integrity and the two AJV
+edges; all other package records remain unchanged. Resolving and frozen
+installation passed under exact Node 20.20.2 and pnpm 10.29.3. The first
+noninteractive install stopped before changing the lock because replacing the
+reused modules directory required a TTY; the supported `CI=true` installation
+retry passed. That environment setting was not used for tests or other checks.
+The shared generated dependency installation advanced after the historical
+runs; their original source snapshots and receipts remain preserved.
+
+The repaired local graph passes `pnpm audit --audit-level high`, typecheck,
+build and the native `pnpm format:check` command. Audit now reports zero
+critical/high, 33 moderate and one low finding, with no fast-uri advisory. The
+full native suite still has 164 passes, 10 configured skips and the same eight
+`tsx` IPC failures; no test was excluded or launcher replaced. The existing
+Zod peer warning remains visible. Exact repair review, a fresh hosted
+Dependency Review and receiving-main qualification remain pending.

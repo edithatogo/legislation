@@ -18,6 +18,11 @@ dependency declarations and tooling commands. The direct Zod dependency needs
 version 4 for the reported fix; explicitly preserve ordinary input validation,
 configuration defaults and error handling through focused compatibility tests.
 
+The actual PR #151 Dependency Review subsequently rejected fast-uri 3.1.7
+under its unchanged moderate threshold. Its bounded follow-up updates only
+that package to the minimum common fixed version, 3.1.9, within both existing
+AJV parent ranges. Preserve other locked packages and the stricter gate.
+
 Retain Node 20.20.2 and pnpm 10.29.3 for qualification, all native tests and
 coverage thresholds, provider claims, stable CLI aliases and publication
 controls. Do not reproduce exploits, fabricate legal records, suppress audit
@@ -30,8 +35,10 @@ repairing the affected application calls. Regenerate the lock through pnpm,
 verify a frozen install, then run the required audit and native checks. Record
 local IPC restrictions separately from dependency or application failures.
 Require independent source review. Hosted and receiving-main acceptance remain
-pending until observed; this preparation does not authorize publication,
-deployment or registry submission.
+pending until observed. The recorded owner exception authorizes draft source
+publication for hosted qualification despite local IPC failures; it does not
+waive any required gate or authorize package publication, deployment or
+registry submission.
 
 Primary references include the [Vite advisory](https://github.com/advisories/GHSA-p4f5-76q4-ffq7),
 [SDK advisory](https://github.com/advisories/GHSA-22jm-h49p-29qw),
