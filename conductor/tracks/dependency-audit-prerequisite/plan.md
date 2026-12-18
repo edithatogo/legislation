@@ -158,5 +158,54 @@ build and the native `pnpm format:check` command. Audit now reports zero
 critical/high, 33 moderate and one low finding, with no fast-uri advisory. The
 full native suite still has 164 passes, 10 configured skips and the same eight
 `tsx` IPC failures; no test was excluded or launcher replaced. The existing
-Zod peer warning remains visible. Exact repair review, a fresh hosted
-Dependency Review and receiving-main qualification remain pending.
+Zod peer warning remains visible. The fast-uri repair was subsequently
+reviewed and published; its actual hosted result is recorded below.
+
+## Complete introduced-version review and brace-expansion follow-up
+
+The fast-uri repair passed independent review and was published as
+`9afaba512ac0d5ade85fc8ea4fe07014e330940d`. All native CI, strict-harness and
+coverage/provider jobs passed.
+[Dependency Review run 50251660818](https://github.com/edithatogo/legislation/actions/runs/50251660818)
+failed only on brace-expansion 5.0.11, advisory
+[GHSA-q2hr-2g5m-vwhr](https://github.com/advisories/GHSA-q2hr-2g5m-vwhr).
+No fast-uri advisory remained.
+
+The complete fresh structured audit was compared with the original base
+`bb8995e378186c1a02dec48434af4afbc9eb83ef`: 830 base package records,
+832 at the published repair and 21 newly added package versions. All 34 audit
+finding/version records matched the current lock. Only brace-expansion 5.0.11
+was both newly added and affected at moderate severity or higher. Unchanged
+baseline findings are retained.
+
+The minimum fixed 5.x version is 5.0.12, within both minimatch 10.2.4 and 10.2.5
+parent ranges. The existing global override also forced 5.x beneath minimatch
+3.1.5, which declares `^1.1.7` and calls the module as a function; 5.x exports
+a named function instead. An ordinary pattern regression through ESLint's
+installed minimatch failed with `TypeError: expand is not a function` on
+`*.{ts,js}`. This is compatibility evidence, not vulnerability reproduction.
+
+Use 5.0.12 for the modern parents and the advisory's fixed 1.1.21 backport via
+`minimatch@3>brace-expansion` for the legacy parent. The latter needs only
+balanced-match 1.0.2 and concat-map 0.0.1. All four added package integrity
+values were checked against exact official npm metadata. The unchanged
+ordinary regression then passed. No unrelated package record, application
+source, existing test, workflow or threshold changes.
+
+Resolving/frozen installation, typecheck, build, ESLint, Biome errors, Oxlint
+and the native formatter pass. The required high-severity audit passes with
+zero critical/high, 32 moderate and one low finding. Neither repaired package
+has a remaining advisory. Repeating the complete audit-versus-base comparison
+after this repair finds no newly added moderate-or-higher affected version.
+Hosted Dependency Review remains the acceptance authority.
+
+The full local suite has 165 passes, 10 configured skips and the same eight
+`tsx` IPC failures; the added ordinary regression accounts for the extra pass.
+`CI=true` is used only for supported installation, not for tests. The original
+failed receipts and source snapshots remain preserved. Exact independent
+review and fresh hosted/receiving-main qualification remain pending.
+
+No formal GitHub approval was observed at the current published head.
+`CONTRIBUTING.md` requires at least one approval. The draft-publication
+exception does not waive that review requirement; ordinary merge and
+receiving-main qualification are not assumed.

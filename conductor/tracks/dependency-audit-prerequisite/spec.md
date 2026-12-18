@@ -23,6 +23,14 @@ under its unchanged moderate threshold. Its bounded follow-up updates only
 that package to the minimum common fixed version, 3.1.9, within both existing
 AJV parent ranges. Preserve other locked packages and the stricter gate.
 
+The next actual Dependency Review failure concerns brace-expansion 5.0.11.
+Compare the complete current advisory list with base lock additions; limit
+this continuation to newly introduced affected versions. Use fixed 5.0.12
+for the existing minimatch 10 parents and fixed 1.1.21 within the legacy
+minimatch 3 range. Add an ordinary brace-pattern compatibility regression
+before the change, retaining its actual callable-export failure and later
+pass. Include only the legacy backport's necessary transitive dependencies.
+
 Retain Node 20.20.2 and pnpm 10.29.3 for qualification, all native tests and
 coverage thresholds, provider claims, stable CLI aliases and publication
 controls. Do not reproduce exploits, fabricate legal records, suppress audit

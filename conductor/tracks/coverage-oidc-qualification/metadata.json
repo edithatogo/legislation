@@ -8,10 +8,10 @@
   "baseRevision": "bb8995e378186c1a02dec48434af4afbc9eb83ef",
   "centralIssue": "https://github.com/edithatogo/repository-standards/issues/3",
   "centralPR": "https://github.com/edithatogo/repository-standards/pull/558",
-  "phase": "hosted-fast-uri-repair-awaiting-qualification",
+  "phase": "hosted-brace-expansion-repair-awaiting-qualification",
   "nodeVersion": "20.20.2",
   "pnpmVersion": "10.29.3",
-  "providerQualification": "complete at published e9388ff; repair revision and receiving main pending",
+  "providerQualification": "complete at published 9afaba5; brace repair revision and receiving main pending",
   "receivingMainQualification": "pending",
   "publishingAllowed": false,
   "deploymentAllowed": false,
@@ -162,9 +162,10 @@
     "Combined source review must bind the frozen candidate; its external receipt does not waive native publication gates"
   ],
   "qualificationBlockers": [
-    "Dependency Review at the published head rejected fast-uri 3.1.7 at its unchanged moderate threshold",
-    "The minimum compatible 3.1.9 repair requires exact source review and a fresh successful hosted run",
-    "Receiving-main coverage and provider qualification remain pending"
+    "Dependency Review at 9afaba5 rejects brace-expansion 5.0.11 at its unchanged moderate threshold",
+    "The supported 5.x and legacy 1.x repair requires exact independent review and fresh hosted checks",
+    "Receiving-main qualification remains pending",
+    "No formal GitHub APPROVED review was observed at the current head; CONTRIBUTING requires one approval and the draft-publication exception does not waive it"
   ],
   "sourceDraftPublication": {
     "pullRequest": 151,
@@ -172,13 +173,52 @@
     "branch": "fix/codecov-qualification-20261218",
     "ownerAuthorizedOn": "2026-12-18",
     "scope": "draft source publication for unchanged hosted qualification despite demonstrated local IPC restrictions",
-    "publishedHead": "e9388ff56e1b8b1446e67d9f3191d88b311e32ae",
-    "publishedTree": "05fad817446ea9a53ea714f88b7b57c37eac86ce",
     "gateWaiver": false,
     "ordinaryMerge": "conditional on all required checks and existing task authorization",
-    "releaseDeploymentOrPermissionChange": false
+    "releaseDeploymentOrPermissionChange": false,
+    "initialPublishedHead": "e9388ff56e1b8b1446e67d9f3191d88b311e32ae",
+    "initialPublishedTree": "05fad817446ea9a53ea714f88b7b57c37eac86ce",
+    "latestPublishedHead": "9afaba512ac0d5ade85fc8ea4fe07014e330940d",
+    "latestPublishedTree": "67492afca627b4b86033b0934d155229e1a7b797"
   },
-  "hostedQualificationAtPublishedHead": {
+  "fastUriFollowup": {
+    "from": "3.1.7",
+    "to": "3.1.9",
+    "changedOverrides": ["fast-uri", "fast-uri@>=3.0.0 <3.1.5"],
+    "actualLockDelta": "fast-uri version/integrity and two AJV dependency edges only; all other package records unchanged",
+    "parentRanges": {
+      "ajv@8.18.0": "^3.0.1",
+      "ajv@8.20.0": "^3.0.1"
+    },
+    "lockfileSha256": "79d818a467979f928b181559b9c74b1de612285a2a1134c429296f0493a9a7d2",
+    "localPassed": ["resolving-install", "frozen-install", "audit-high", "typecheck", "build", "native-format-check"],
+    "auditAfter": {
+      "info": 0,
+      "low": 1,
+      "moderate": 33,
+      "high": 0,
+      "critical": 0
+    },
+    "fastUriAdvisoriesRemaining": 0,
+    "fullLocalTests": {
+      "passed": 164,
+      "failed": 8,
+      "skipped": 10,
+      "allFailures": "tsx-ipc-eperm"
+    },
+    "CIEnvironment": "true only for the supported pnpm installation prompt; unset during tests and other checks",
+    "runtimeReuse": "shared generated node_modules graph advanced after historical runs; earlier source snapshots and receipts remain unchanged",
+    "firstInstallAttempt": "aborted before lock change because replacing modules required a TTY; supported CI=true retry passed",
+    "retainedZodPeerWarning": true,
+    "hostedQualification": "native and coverage/provider checks passed at 9afaba5; fast-uri advisories removed, overall Dependency Review now fails only brace-expansion",
+    "independentReview": {
+      "result": "passed",
+      "tree": "67492afca627b4b86033b0934d155229e1a7b797",
+      "receiptSha256": "6003965cdae5c4bdb56a9d3081df7925e32522a1ec75eb1b6c9f2ceba2e0b5ec"
+    },
+    "gateThresholdChanged": false
+  },
+  "initialHostedQualification": {
     "head": "e9388ff56e1b8b1446e67d9f3191d88b311e32ae",
     "tree": "05fad817446ea9a53ea714f88b7b57c37eac86ce",
     "nativeMergeSha": "fcddfdb16e3deb1ad169d7f7c5d7afd8f08647d0",
@@ -237,37 +277,130 @@
     "formalReviewsObserved": 0,
     "receivingMain": "pending"
   },
-  "fastUriFollowup": {
-    "from": "3.1.7",
-    "to": "3.1.9",
-    "changedOverrides": ["fast-uri", "fast-uri@>=3.0.0 <3.1.5"],
-    "actualLockDelta": "fast-uri version/integrity and two AJV dependency edges only; all other package records unchanged",
-    "parentRanges": {
-      "ajv@8.18.0": "^3.0.1",
-      "ajv@8.20.0": "^3.0.1"
+  "hostedQualificationAtPublishedHead": {
+    "head": "9afaba512ac0d5ade85fc8ea4fe07014e330940d",
+    "tree": "67492afca627b4b86033b0934d155229e1a7b797",
+    "nativeMergeSha": "57546b4d29e0888b4c4265f467cd227178d74878",
+    "nativeRun": "https://github.com/edithatogo/legislation/actions/runs/50251660895",
+    "strictHarnessRun": "https://github.com/edithatogo/legislation/actions/runs/50251660898",
+    "coverageRun": "https://github.com/edithatogo/legislation/actions/runs/50251660811",
+    "nativeMatrix": ["18", "20", "22"],
+    "nativeJobs": "all passed",
+    "exposedRequiredContexts": "all 16 successful",
+    "strictHarness": "passed including native coverage, ratchet, audit and all prescribed gates",
+    "producer": {
+      "schema_version": 1,
+      "source_sha": "9afaba512ac0d5ade85fc8ea4fe07014e330940d",
+      "report_sha256": "d4e533bb64bffc625cc3d349e0dbaf40251e8bc7a4e5f38356ee08069013b10e",
+      "report_bytes": 20663,
+      "workflow_run_id": 50251660811,
+      "workflow_run_attempt": 1,
+      "source_files": 19,
+      "executable_lines": 983,
+      "covered_lines": 588
     },
-    "lockfileSha256": "79d818a467979f928b181559b9c74b1de612285a2a1134c429296f0493a9a7d2",
-    "localPassed": ["resolving-install", "frozen-install", "audit-high", "typecheck", "build", "native-format-check"],
+    "provider": {
+      "state": "complete",
+      "uploadState": "MERGED",
+      "totals": {
+        "files": 19,
+        "lines": 1081,
+        "hits": 543,
+        "misses": 429,
+        "partials": 109,
+        "coverage": 50.23,
+        "branches": 299,
+        "methods": 0,
+        "sessions": 1,
+        "complexity": 0.0,
+        "complexity_total": 0.0,
+        "complexity_ratio": 0,
+        "diff": 0
+      },
+      "flag": "unittests",
+      "check": "codecov/patch",
+      "checkConclusion": "success",
+      "producerDA": {
+        "lines": 983,
+        "covered": 588
+      },
+      "DAAndBranchLineUnion": 1081,
+      "artifactCountersIndependentlyVerified": true
+    },
+    "dependencyReview": {
+      "conclusion": "failure",
+      "run": "https://github.com/edithatogo/legislation/actions/runs/50251660818",
+      "job": 154988250072,
+      "package": "brace-expansion@5.0.11",
+      "advisory": "GHSA-q2hr-2g5m-vwhr",
+      "threshold": "moderate",
+      "fastUriFindings": 0
+    },
+    "checkCounts": {
+      "success": 33,
+      "failure": 1,
+      "skipped": 1,
+      "pending": 0
+    },
+    "receivingMain": "pending",
+    "formalGitHubReviewsObserved": 0
+  },
+  "braceExpansionFollowup": {
+    "fixedVersions": {
+      "minimatch@10.2.4>brace-expansion": "5.0.12",
+      "minimatch@10.2.5>brace-expansion": "5.0.12",
+      "minimatch@3.1.5>brace-expansion": "1.1.21"
+    },
+    "scopedLegacyOverride": "minimatch@3>brace-expansion:1.1.21",
+    "legacyCompatibility": "The pre-existing global 5.x override exported an object where minimatch 3 expects a callable; the supported 1.x backport restores that contract",
+    "ordinaryRegression": {
+      "file": "tests/dependency-glob-compatibility.test.ts",
+      "redFailed": 1,
+      "redReason": "TypeError: expand is not a function",
+      "greenPassed": 1,
+      "testSha256": "09314692c29aa6122c343cf5c189b01f74f775ffe2504cc0c418ce02277c84db",
+      "exploitInputUsed": false
+    },
+    "necessaryLegacyTransitives": ["balanced-match@1.0.2", "concat-map@0.0.1"],
+    "unrelatedPackageRecordsChanged": false,
+    "completeAdvisoryComparison": {
+      "base": "bb8995e378186c1a02dec48434af4afbc9eb83ef",
+      "initialAddedVersions": 21,
+      "beforeNewlyAddedModerateOrHigher": ["brace-expansion@5.0.11"],
+      "afterNewlyAddedModerateOrHigher": [],
+      "allAuditFindingVersionsMatchedToLock": true
+    },
+    "lockfileSha256": "945cf891178fd825b66858c10890c85fc4b418aa50e4ed82b402024e69367bdf",
+    "localPassed": [
+      "resolving-install",
+      "frozen-install",
+      "ordinary-compatibility-regression",
+      "audit-high",
+      "typecheck",
+      "build",
+      "eslint",
+      "biome-errors",
+      "oxlint",
+      "native-format-check"
+    ],
     "auditAfter": {
       "info": 0,
       "low": 1,
-      "moderate": 33,
+      "moderate": 32,
       "high": 0,
       "critical": 0
     },
-    "fastUriAdvisoriesRemaining": 0,
     "fullLocalTests": {
-      "passed": 164,
+      "passed": 165,
       "failed": 8,
       "skipped": 10,
       "allFailures": "tsx-ipc-eperm"
     },
-    "CIEnvironment": "true only for the supported pnpm installation prompt; unset during tests and other checks",
-    "runtimeReuse": "shared generated node_modules graph advanced after historical runs; earlier source snapshots and receipts remain unchanged",
-    "firstInstallAttempt": "aborted before lock change because replacing modules required a TTY; supported CI=true retry passed",
-    "retainedZodPeerWarning": true,
-    "hostedQualification": "pending for repair revision",
-    "independentReview": "pending exact repair tree",
-    "gateThresholdChanged": false
+    "CIEnvironment": "true only for supported installation; unset during tests and other checks",
+    "gateThresholdChanged": false,
+    "testScope": "one added ordinary dependency compatibility regression; existing tests and producer configuration unchanged",
+    "independentReview": "pending exact brace repair tree",
+    "hostedRepairQualification": "pending",
+    "receivingMain": "pending"
   }
 }

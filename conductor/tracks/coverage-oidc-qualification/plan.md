@@ -211,5 +211,39 @@ provider counters are not substituted for the producer's DA counts.
 [Dependency Review](https://github.com/edithatogo/legislation/actions/runs/50249667600)
 was the sole failed check: its unchanged moderate threshold rejected three
 advisories on fast-uri 3.1.7. The linked dependency track prepares the minimum
-compatible 3.1.9 correction. This follow-up still needs exact source review and
-fresh hosted qualification. Receiving-main acceptance remains pending.
+compatible 3.1.9 correction. Its subsequent exact source review and published
+qualification are recorded below. Receiving-main acceptance remains pending.
+
+## Second hosted checkpoint and supported brace-expansion repair
+
+The independently reviewed fast-uri tree
+`67492afca627b4b86033b0934d155229e1a7b797` was published as
+`9afaba512ac0d5ade85fc8ea4fe07014e330940d`.
+[Native CI](https://github.com/edithatogo/legislation/actions/runs/50251660895),
+[the strict harness](https://github.com/edithatogo/legislation/actions/runs/50251660898),
+and [coverage generation/upload](https://github.com/edithatogo/legislation/actions/runs/50251660811)
+all passed again. Native checks used merge revision
+`57546b4d29e0888b4c4265f467cd227178d74878`; coverage measured the exact PR head.
+
+The actual second report is 19 files, 983 DA lines and 588 covered lines,
+SHA-256 `d4e533bb64bffc625cc3d349e0dbaf40251e8bc7a4e5f38356ee08069013b10e`.
+Artifact `17206732725` was independently downloaded and its checksum, receipt
+and counters verified. Codecov completed its sole MERGED upload and successful
+patch check: 19 files, 1081 branch-inclusive lines, 543 hits and 109 partials
+(50.23%). The DA and branch line union is independently verified as 1081.
+Earlier counters remain attached only to their original head.
+
+[Dependency Review](https://github.com/edithatogo/legislation/actions/runs/50251660818)
+accepted fast-uri 3.1.9 but failed on moderate advisory
+[GHSA-q2hr-2g5m-vwhr](https://github.com/advisories/GHSA-q2hr-2g5m-vwhr)
+for brace-expansion 5.0.11. The dependency track records the complete audit
+comparison against base lock additions and the supported modern/legacy fixes.
+It adds one ordinary dependency compatibility test; production source,
+coverage configuration, native commands and thresholds are unchanged. Exact
+repair review, hosted qualification and receiving-main acceptance remain
+pending; no earlier PR pass qualifies those later revisions.
+
+No formal GitHub approval was observed at the current published head.
+`CONTRIBUTING.md` requires at least one approval. The draft-publication
+exception does not waive that review requirement; ordinary merge and
+receiving-main qualification are not assumed.
