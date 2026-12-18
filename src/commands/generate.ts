@@ -91,7 +91,7 @@ export const ${modelName}Schema = z.object({
   updatedAt: z.string().datetime().optional().describe('ISO 8601 timestamp'),
   
   // TODO: Add additional fields as needed
-  // metadata: z.record(z.unknown()).optional(),
+  // metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 export type ${modelName} = z.infer<typeof ${modelName}Schema>;
