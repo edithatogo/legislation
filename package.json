@@ -177,7 +177,7 @@
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.56.1",
     "vite": "7.3.8",
-    "vitest": "^4.1.0"
+    "vitest": "^4.1.11"
   },
   "files": [
     "dist",
