@@ -136,10 +136,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: [bundle-analysis]
+    permissions:
+      contents: read
+    outputs:
+      source_sha: ${{ steps.prepare-coverage.outputs.source_sha }}
+      artifact_id: ${{ steps.coverage-artifact.outputs.artifact-id }}
+    env:
+      COVERAGE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
+      - name: Checkout measured source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
 
       - name: Enable pnpm via Corepack
         run: |
@@ -147,26 +157,25 @@ jobs:
           corepack prepare pnpm@10.29.3 --activate
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: '20'
+          node-version: '20.20.2'
           cache: 'pnpm'
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Test coverage artifact boundary
+        run: node --test tests/prepare-coverage.test.mjs
+
       - name: Run tests with coverage
         run: pnpm test:coverage
 
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
-        with:
-          file: ./coverage/lcov.info
-          flags: unittests
-          name: codecov-coverage
-          fail_ci_if_error: false
-          token: ${{ secrets.CODECOV_TOKEN }}
-          verbose: true
+      - name: Bind and sanitize the measured coverage
+        id: prepare-coverage
+        run: |
+          node scripts/prepare-coverage.mjs "$COVERAGE_SHA" "$RUNNER_TEMP/legislation-coverage"
+          echo "source_sha=$COVERAGE_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Generate coverage summary
         run: |
@@ -202,9 +211,168 @@ jobs:
             fi
           fi
 
-      - name: Upload coverage artifacts
-        uses: actions/upload-artifact@v7
+      - name: Upload exact coverage artifacts
+        id: coverage-artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: coverage-report
-          path: coverage/
+          name: legislation-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/legislation-coverage/coverage.lcov
+            ${{ runner.temp }}/legislation-coverage/receipt.json
+          if-no-files-found: error
           retention-days: 7
+
+  coverage-upload:
+    name: Codecov Upload
+    needs: [coverage-report]
+    if: >-
+      ${{ needs.coverage-report.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      MEASURED_SHA: ${{ needs.coverage-report.outputs.source_sha }}
+
+    steps:
+      - name: Initialize coverage artifact path
+        run: |
+          printf 'COVERAGE_DIRECTORY=%s\n' "$RUNNER_TEMP/legislation-codecov-upload" >> "$GITHUB_ENV"
+
+      - name: Setup validation runtime
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '20.20.2'
+
+      - name: Download the producing job's exact artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.coverage-report.outputs.artifact_id }}
+          path: ${{ runner.temp }}/legislation-codecov-upload
+          digest-mismatch: error
+
+      - name: Verify artifact and source binding without a checkout
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const crypto = require('node:crypto');
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const root = process.env.COVERAGE_DIRECTORY;
+          const expected = process.env.EXPECTED_SHA;
+          assert.match(expected, /^[a-f0-9]{40}$/);
+          assert.equal(process.env.MEASURED_SHA, expected);
+          assert.equal(fs.realpathSync(root), path.resolve(root));
+          assert.deepEqual(fs.readdirSync(root).sort(), ['coverage.lcov', 'receipt.json']);
+          for (const name of ['coverage.lcov', 'receipt.json']) {
+            const stat = fs.lstatSync(path.join(root, name));
+            assert.ok(stat.isFile() && !stat.isSymbolicLink());
+          }
+          assert.ok(fs.statSync(path.join(root, 'receipt.json')).size <= 4096);
+          assert.ok(fs.statSync(path.join(root, 'coverage.lcov')).size <= 10 * 1024 * 1024);
+          const receipt = JSON.parse(fs.readFileSync(path.join(root, 'receipt.json'), 'utf8'));
+          assert.deepEqual(Object.keys(receipt).sort(), [
+            'covered_lines', 'executable_lines', 'report_bytes', 'report_sha256',
+            'schema_version', 'source_files', 'source_sha', 'workflow_run_attempt', 'workflow_run_id'
+          ]);
+          assert.equal(receipt.schema_version, 1);
+          assert.equal(receipt.source_sha, expected);
+          assert.match(receipt.report_sha256, /^[a-f0-9]{64}$/);
+          for (const key of ['report_bytes', 'source_files', 'executable_lines', 'covered_lines', 'workflow_run_id', 'workflow_run_attempt']) {
+            assert.ok(Number.isSafeInteger(receipt[key]) && receipt[key] > 0);
+          }
+          assert.equal(receipt.workflow_run_id, Number(process.env.GITHUB_RUN_ID));
+          assert.equal(receipt.workflow_run_attempt, Number(process.env.GITHUB_RUN_ATTEMPT));
+          const bytes = fs.readFileSync(path.join(root, 'coverage.lcov'));
+          assert.equal(bytes.length, receipt.report_bytes);
+          assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), receipt.report_sha256);
+          const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+          assert.ok(text.endsWith('\n') && !text.includes('\r') && !text.includes('\0'));
+          const number = value => {
+            assert.match(value, /^(0|[1-9][0-9]*)$/);
+            const result = Number(value);
+            assert.ok(Number.isSafeInteger(result));
+            return result;
+          };
+          const paths = new Set();
+          let current = null;
+          let lines = 0;
+          let hits = 0;
+          for (const row of text.trimEnd().split('\n')) {
+            if (row.startsWith('SF:')) {
+              assert.equal(current, null);
+              const source = row.slice(3);
+              assert.match(source, /^src\/[A-Za-z0-9_./-]+\.(?:[cm]?[jt]s)$/);
+              assert.ok(source.split('/').every(part => part && part !== '.' && part !== '..'));
+              assert.ok(!paths.has(source));
+              paths.add(source);
+              current = { lines: new Map(), branches: new Map(), LF: null, LH: null, BRF: null, BRH: null };
+            } else if (row === 'end_of_record') {
+              assert.ok(current);
+              const covered = [...current.lines.values()].filter(value => value > 0).length;
+              assert.equal(current.LF, current.lines.size);
+              assert.equal(current.LH, covered);
+              if (current.branches.size || current.BRF !== null || current.BRH !== null) {
+                assert.equal(current.BRF, current.branches.size);
+                assert.equal(current.BRH, [...current.branches.values()].filter(value => value > 0).length);
+              }
+              lines += current.LF;
+              hits += current.LH;
+              current = null;
+            } else {
+              assert.ok(current);
+              let match = /^DA:([1-9][0-9]*),(0|[1-9][0-9]*)$/.exec(row);
+              if (match) {
+                const line = number(match[1]);
+                assert.ok(!current.lines.has(line));
+                current.lines.set(line, number(match[2]));
+                continue;
+              }
+              match = /^BRDA:([1-9][0-9]*),(0|[1-9][0-9]*),(0|[1-9][0-9]*),(-|0|[1-9][0-9]*)$/.exec(row);
+              if (match) {
+                const key = match.slice(1, 4).map(number).join(',');
+                assert.ok(!current.branches.has(key));
+                current.branches.set(key, match[4] === '-' ? null : number(match[4]));
+                continue;
+              }
+              match = /^(LF|LH|BRF|BRH):(0|[1-9][0-9]*)$/.exec(row);
+              assert.ok(match, 'unexpected coverage field');
+              assert.equal(current[match[1]], null);
+              current[match[1]] = number(match[2]);
+            }
+          }
+          assert.equal(current, null);
+          assert.ok(Number.isSafeInteger(lines) && Number.isSafeInteger(hits));
+          assert.equal(paths.size, receipt.source_files);
+          assert.equal(lines, receipt.executable_lines);
+          assert.equal(hits, receipt.covered_lines);
+          console.log('Validated source-bound coverage artifact for ' + expected);
+          NODE
+
+      - name: Prepare an empty Codecov network root
+        run: |
+          mkdir "$RUNNER_TEMP/legislation-codecov-network"
+
+      - name: Upload validated coverage with OIDC
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          version: v11.3.2
+          use_oidc: true
+          files: ${{ runner.temp }}/legislation-codecov-upload/coverage.lcov
+          working-directory: ${{ runner.temp }}/legislation-codecov-network
+          root_dir: ${{ runner.temp }}/legislation-codecov-network
+          override_commit: ${{ needs.coverage-report.outputs.source_sha }}
+          override_branch: ${{ github.head_ref || github.ref_name }}
+          override_pr: ${{ github.event.pull_request.number || '' }}
+          slug: ${{ github.repository }}
+          flags: unittests
+          name: codecov-coverage
+          disable_search: true
+          disable_file_fixes: true
+          disable_safe_directory: true
+          disable_telem: true
+          plugins: noop
+          cleanup: true
+          fail_ci_if_error: true

@@ -62,7 +62,7 @@ function validateConfig(config: unknown): {
   const result = configSchema.safeParse(config);
 
   if (!result.success) {
-    const errors: ConfigError[] = result.error.errors.map(err => ({
+    const errors: ConfigError[] = result.error.issues.map(err => ({
       field: err.path.join('.'),
       message: err.message,
     }));
