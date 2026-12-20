@@ -44,7 +44,7 @@ export function loadEnvConfig(): ParsedEnv {
 
   if (!result.success) {
     // Log validation errors but don't fail - we'll use defaults
-    const errors = result.error.errors.map(err => ({
+    const errors = result.error.issues.map(err => ({
       variable: err.path.join('.'),
       message: err.message,
     }));
