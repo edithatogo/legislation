@@ -355,24 +355,3 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/legislation-codecov-network"
 
-      - name: Upload validated coverage with OIDC
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          version: v11.3.2
-          use_oidc: true
-          files: ${{ runner.temp }}/legislation-codecov-upload/coverage.lcov
-          working-directory: ${{ runner.temp }}/legislation-codecov-network
-          root_dir: ${{ runner.temp }}/legislation-codecov-network
-          override_commit: ${{ needs.coverage-report.outputs.source_sha }}
-          override_branch: ${{ github.head_ref || github.ref_name }}
-          override_pr: ${{ github.event.pull_request.number || '' }}
-          slug: ${{ github.repository }}
-          flags: unittests
-          name: codecov-coverage
-          disable_search: true
-          disable_file_fixes: true
-          disable_safe_directory: true
-          disable_telem: true
-          plugins: noop
-          cleanup: true
-          fail_ci_if_error: true
