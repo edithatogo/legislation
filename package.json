@@ -132,7 +132,16 @@
       "browserslist@>=4.0.0 <=4.28.6": "4.28.7",
       "proxy-addr@>=2.0.0 <2.0.8": "2.0.8",
       "http-cache-semantics": "4.3.0",
-      "markdown-it@>=14.0.0 <14.3.3": "14.3.3"
+      "markdown-it@>=14.0.0 <14.3.3": "14.3.3",
+      "@hono/node-server": ">=2.1.6",
+      "@vitest/mocker": ">=4.1.12",
+      "hono": ">=4.13.26",
+      "ip-address": ">=10.7.4",
+      "minimatch": ">=11.0.8",
+      "moment": ">=2.31.0",
+      "qs": ">=6.16.1",
+      "semver": ">=7.8.6",
+      "vitest": ">=4.1.11"
     }
   },
   "engines": {
