@@ -1,0 +1,59 @@
+# Opt-in caller workflow for local-only agentic maintenance (zero cloud LLM APIs).
+# Standard: https://github.com/edithatogo/repository-standards/blob/main/docs/local-agentic-maintenance-standard.md
+# Check the preview and native checks before requesting a new candidate branch.
+# Keep the workflow and tooling pinned to the same reviewed standards commit.
+name: Local agent maintenance
+
+on:
+  workflow_dispatch:
+    inputs:
+      task_type:
+        description: Task class (auto, docs, triage, changelog, lint, fix, ci-repair, merge-conflict, maintenance)
+        required: false
+        type: string
+        default: 'auto'
+      task_prompt:
+        description: Optional semantic task instructions
+        required: false
+        type: string
+        default: ''
+      dry_run:
+        description: Validate candidate patch without creating a branch or PR
+        required: false
+        type: boolean
+        default: true
+      allow_write_branch:
+        description: Publish a new candidate when dry_run is off. Never opens a PR.
+        required: false
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: local-agent-maintenance-caller-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  maintain:
+    if: >-
+      github.event.repository.private == false &&
+      github.repository_owner_id == '15080672' &&
+      github.actor_id == github.repository_owner_id &&
+      github.triggering_actor == github.repository_owner &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    cache-mode: read
+    permissions:
+      contents: write # Only the separate publisher may create an owner-requested candidate branch.
+      issues: read # Read issue context for an assigned maintenance task.
+      pull-requests: read # Check the current PR state without changing it.
+    uses: edithatogo/repository-standards/.github/workflows/local-agent-maintenance.yml@06cbb4d763719f0ef00ea22b519c9f496482b8de
+    with:
+      standards_ref: '06cbb4d763719f0ef00ea22b519c9f496482b8de'
+      task_type: ${{ inputs.task_type || 'auto' }}
+      task_prompt: ${{ inputs.task_prompt || '' }}
+      precheck_command: "npm exec --yes --ignore-scripts --no-audit --no-fund --package=pnpm@10.29.3 -- sh -ec 'pnpm install --ignore-scripts --frozen-lockfile && pnpm typecheck && pnpm gate:conductor-requirements' && git diff --check"
+      runner_os: 'ubuntu-latest'
+      inactivity_days: 90
+      dry_run: ${{ inputs.dry_run != false }}
+      allow_write_branch: ${{ inputs.allow_write_branch == true }}
